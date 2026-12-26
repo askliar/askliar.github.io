@@ -58,6 +58,72 @@ def build():
         if '</body>' in content and 'static.cloudflareinsights.com/beacon.min.js' not in content:
             page.write_text(content.replace('</body>', analytics + '\n</body>', 1), encoding='utf-8')
 
+    # Search discovery metadata, generated alongside the published content.
+    base = 'https://askliar.dev/'
+    profile = {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        'url': base,
+        'mainEntity': {
+            '@type': 'Person',
+            '@id': base + '#person',
+            'name': 'Andrii Skliar',
+            'alternateName': 'askliar',
+            'url': base,
+            'jobTitle': work[0]['role'],
+            'worksFor': {'@type': 'Organization', 'name': work[0]['company']},
+            'description': 'Research Scientist at NVIDIA, working on efficient language model inference, speculative decoding and quantization.',
+            'sameAs': [
+                'https://github.com/askliar',
+                'https://www.linkedin.com/in/andriiskliar/',
+                'https://scholar.google.com/citations?user=0wa2tjYAAAAJ',
+                'https://developer.nvidia.com/blog/author/askliar/',
+            ],
+            'knowsAbout': ['Language model inference', 'Speculative decoding', 'Quantization', 'Mixture of experts', 'vLLM', 'FlashInfer'],
+        },
+    }
+    home = DIST / 'index.html'
+    content = home.read_text(encoding='utf-8')
+    markup = '<script type="application/ld+json">' + json.dumps(profile, ensure_ascii=False).replace('<', r'\u003c') + '</script>\n'
+    home.write_text(content.replace('</head>', markup + '</head>', 1), encoding='utf-8')
+
+    # Only include canonical content pages, not the 404 page or assets.
+    post_pages = sorted((DIST / 'posts').glob('*.html'))
+    urls = [base] + [base + quote(p.relative_to(DIST).as_posix()) for p in post_pages]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap += ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls)
+    (DIST / 'sitemap.xml').write_text(sitemap + '</urlset>\n', encoding='utf-8')
+
+    # Keep existing training-crawler policy; explicitly permit search crawlers.
+    # If a custom robots.txt is added to public/, preserve its directives.
+    robots = DIST / 'robots.txt'
+    if not robots.exists():
+        agents = ('Googlebot', 'bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot')
+        rules = ''.join(f'User-agent: {agent}\n' for agent in agents) + 'Allow: /\n\n'
+        rules += 'User-agent: *\nDisallow:\n\n'
+        robots.write_text(rules + f'Sitemap: {base}sitemap.xml\n', encoding='utf-8')
+
+    # Optional machine-readable index; public sources only, no private details.
+    llms = [
+        '# Andrii Skliar', '',
+        '> Research Scientist at NVIDIA. Research on efficient language models, including inference, speculative decoding and quantization.', '',
+        '## Profile', '',
+        f'- [Homepage]({base})',
+        f'- [Background]({base}#work)',
+        f'- [CV (PDF)]({base}Andrii-Skliar-CV.pdf)',
+        '- [GitHub](https://github.com/askliar)',
+        '- [LinkedIn](https://www.linkedin.com/in/andriiskliar/)',
+        '- [Google Scholar](https://scholar.google.com/citations?user=0wa2tjYAAAAJ)',
+        '- [NVIDIA Technical Blog](https://developer.nvidia.com/blog/author/askliar/)', '',
+        '## Selected research', '',
+    ]
+    llms.extend('- [{title}]({url})'.format(**paper) for paper in papers)
+    llms.extend(['', '## Open source and writing', '',
+                 f'- [Open source contributions]({base}#code)',
+                 f'- [Writing]({base}#writing)'])
+    llms.extend(f'- [{p.stem}]({base}{quote(p.relative_to(DIST).as_posix())})' for p in post_pages)
+    (DIST / 'llms.txt').write_text('\n'.join(llms) + '\n', encoding='utf-8')
+
 
 if __name__ == '__main__':
     build()
