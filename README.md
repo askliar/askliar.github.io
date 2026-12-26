@@ -39,3 +39,16 @@ Write the article here.
 ```
 
 The build publishes every Markdown file in that folder, including future dates. It lists posts newest first above the external writing. Use only trusted content. Markdown supports raw HTML and fenced code blocks.
+
+## Background and sharing
+
+Add degrees to the end of `content/work.json` with `"type": "degree"`. The compressed résumé lists only employers.
+
+The homepage uses `public/askliar-linkedin.png` for link previews. To regenerate it, install Chrome and run these commands from the repository root.
+
+```sh
+npm install --no-save --package-lock=false playwright-core
+node linkedin.cjs
+```
+
+Commit the updated PNG. The normal Pages build needs no Node dependencies.

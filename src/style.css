@@ -335,3 +335,10 @@ html[data-step="3"] #to-top{color:#000}
  #to-top svg{width:min(4vw,23px);height:30px}
 }
 @media print{#to-top{display:none}}
+@media(min-width:741px) and (max-width:868px){
+ #work .degree h3 span{display:block;margin-left:0}
+}
+@media(max-width:740px){
+ #work .degree .role{display:block}
+ #work .degree time{margin-left:28px}
+}

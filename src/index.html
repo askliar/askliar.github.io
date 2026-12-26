@@ -7,6 +7,12 @@
 <meta name="description" content="Andrii Skliar, Research Scientist at NVIDIA. I contribute to vLLM to improve inference for Nemotron and other language models.">
 <meta property="og:title" content="Andrii Skliar">
 <meta property="og:description" content="Research Scientist at NVIDIA. Efficient inference for Nemotron and other language models through vLLM, speculative decoding, and quantization.">
+<link rel="canonical" href="https://askliar.dev/">
+<meta property="og:url" content="https://askliar.dev/">
+<meta property="og:image" content="https://askliar.dev/askliar-linkedin.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Andrii Skliar’s AS monogram and six hand-drawn research diagrams surrounding askliar.dev">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,{{ favicon }}">
 <style>
@@ -21,7 +27,7 @@
   <path stroke-width="15" d="M421 67 L413 23 M415 38 C378 39 303 49 305 102 C307 171 442 97 441 180 C440 227 382 254 321 259 M307 222 L325 274"/>
 </svg>
 </a>
-<nav><a href="#work">Work</a><a href="#publications"><span>Selected </span>research</a><a href="#code">Open source</a><a href="#writing">Writing</a></nav><button type="button" class="press" data-compress>
+<nav><a href="#work">Background</a><a href="#publications"><span>Selected </span>research</a><a href="#code">Open source</a><a href="#writing">Writing</a></nav><button type="button" class="press" data-compress>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><g transform="rotate(0 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(90 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(180 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(270 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g></svg>Make more efficient</button>
 </header>
 <main>
@@ -45,8 +51,8 @@
 <figure><img src="{{ asset('portrait.webp') }}" alt="Portrait of Andrii Skliar" width="540" height="540"></figure>
 </div>
 <section id="work">
-<h2>Work</h2>
-{% for job in work %}<article><div class="role"><h3>{% if job.url %}<a href="{{ job.url }}">{% endif %}<img width="20" height="20" alt="" src="{{ asset(job.logo) }}">{{ job.company }}{% if job.url %}</a>{% endif %}<span>{{ job.role }}</span></h3><time>{{ job.dates }}</time></div><p>{{ job.description_html|safe }}</p></article>{% if not loop.last %}
+<h2>Background</h2>
+{% for job in work %}<article{% if job.get('type') == 'degree' %} class="degree"{% endif %}><div class="role"><h3>{% if job.url %}<a href="{{ job.url }}">{% endif %}<img width="20" height="20" alt="" src="{{ asset(job.logo) }}">{{ job.company }}{% if job.url %}</a>{% endif %}<span>{{ job.role }}</span></h3><time>{{ job.dates }}</time></div>{% if job.get('description_html') %}<p>{{ job.description_html|safe }}</p>{% endif %}</article>{% if not loop.last %}
 {% endif %}{% endfor %}
 </section>
 <section id="publications">

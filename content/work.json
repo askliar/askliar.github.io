@@ -31,5 +31,21 @@
     "role": "Research Intern",
     "dates": "May – Oct 2019",
     "description_html": "For my master’s thesis, I extended convolutional networks to <a href=\"https://arxiv.org/abs/2308.15639\">hyperbolic space</a>, a natural fit for tree-like data."
+  },
+  {
+    "type": "degree",
+    "company": "University of Amsterdam",
+    "url": "https://www.uva.nl/en",
+    "logo": "logos/uva.png",
+    "role": "MSc in Artificial Intelligence (Cum Laude)",
+    "dates": "Sep 2017 – Aug 2019"
+  },
+  {
+    "type": "degree",
+    "company": "Kyiv Polytechnic Institute",
+    "url": "https://kpi.ua/en",
+    "logo": "logos/kpi.png",
+    "role": "BSc in System Analysis",
+    "dates": "Sep 2013 – Jul 2017"
   }
 ]

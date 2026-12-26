@@ -80,7 +80,7 @@ const SMALL = "{{ asset('small.webp') }}"
   const profiles = $('.links').outerHTML
   const mail = $('.contact a').cloneNode(true)
   mail.querySelector('span').remove()
-  const past = [...document.querySelectorAll('#work h3')].slice(1).map(h => {
+  const past = [...document.querySelectorAll('#work article:not(.degree) h3')].slice(1).map(h => {
     const copy = h.cloneNode(true)
     copy.querySelector('span')?.remove()
     return copy.textContent.trim()
