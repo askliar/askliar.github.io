@@ -10,5 +10,5 @@
 <path d="M217 43h18v5h-18zM214 48h24v10h-24zM217 58h18v5h-18zM218 53m0 1l5 -1 5 2 6 -5"/>
 <path d="M256 67h18v5h-18zM253 72h24v10h-24zM256 82h18v5h-18zM257 77m0 -2l5 5 5 -6 6 4"/>
 </g>
-<g fill="currentColor" text-anchor="middle"><text x="33" y="92">reference</text><text x="196" y="17">accuracy</text><text x="258" y="119">speed</text><text x="146" y="144" font-style="italic">Test blocks. Compare whole networks</text></g>
+<g fill="currentColor" text-anchor="middle"><text x="33" y="92">reference</text><text x="196" y="21">accuracy</text><text x="258" y="119">speed</text><text x="146" y="144" font-style="italic">Test blocks. Compare whole networks</text></g>
 </svg>
