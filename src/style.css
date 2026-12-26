@@ -275,7 +275,7 @@ html:is([data-step="3"],[data-step="4"]) :is(#bar,.press,#size,#size b){color:#0
 #s3 li:nth-child(-n+3){border-top:1px solid #000}
 #s3 li a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font:italic 18px/1.1 var(--serif);text-align:center}
 @media(hover:hover){#s3 li a:hover{background:#000;color:var(--paper);text-decoration:none}}
-#s3 .links{border-top:3px double #000;padding-top:8px;margin:0;justify-content:center}
+#s3 .links{border-bottom:3px double #000;padding:3px 0;margin:0;justify-content:center}
 #s3 .links a:is(:hover,:focus-visible){background:#000;color:var(--paper);outline-color:#000}
 
 #s4 p{position:absolute;inset:80px 0 0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 .28em;font:400 clamp(30px,5vw,46px)/1.25 var(--serif);letter-spacing:-.02em;padding:0 24px 80px}
@@ -293,7 +293,6 @@ html:is([data-step="3"],[data-step="4"]) :is(#bar,.press,#size,#size b){color:#0
  #bar{min-height:57px}
  #bar div{gap:14px;font-size:13px}
  #bar .press{min-height:44px}
- #bar .ratio{display:none}
  #s2 .bio .past{font-size:16px}
  #s2 li{display:block;position:relative;padding:11px 0 11px 74px}
  #s2 li svg{position:absolute;left:0;top:50%;translate:0 -50%}
@@ -305,11 +304,34 @@ html:is([data-step="3"],[data-step="4"]) :is(#bar,.press,#size,#size b){color:#0
  #s3 .icons{height:270px}
  #s3 li a{font-size:16px}
 }
-@media(max-width:480px){
+@media(max-width:740px){
  #bar{flex-wrap:wrap;row-gap:0;padding-bottom:4px}
  #bar div{display:contents}
  #size{order:1;flex:1 0 55%}
  #undo{order:2}
- #bar .ratio{display:inline}
 }
 @media print{.press,#bar{display:none!important}}
+
+#s4 p{align-items:center}
+#s4 a{display:grid;place-items:center;min-width:44px;min-height:44px}
+#s4 a svg{width:.86em;height:.86em}
+#s4 a:hover svg{stroke-width:2.3}
+@media(max-width:480px){#s4 p{flex-direction:column;align-content:normal}}
+
+#to-top{position:fixed;right:max(0px,calc(50% - 505px));bottom:calc(7vh + env(safe-area-inset-bottom));z-index:2;
+width:46px;height:48px;display:grid;place-items:center;color:var(--blue);padding:0;border:none;background:transparent;cursor:pointer}
+#to-top[hidden]{display:none}
+#to-top svg{width:25px;height:34px;overflow:visible}
+#to-top:focus-visible{outline:2px solid currentColor}
+html[data-step="3"] #to-top{color:#000}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #to-top svg{transition:transform .18s ease-out}
+ #to-top:hover svg{transform:translateY(-5px)}
+}
+@media(max-width:920px){
+ /* Let links receive taps under the transparent edge of the arrow button. */
+ main a,footer a,#s3 li a{position:relative;z-index:3}
+ #to-top{justify-items:end;padding-right:min(.6vw,5px);bottom:calc(22px + env(safe-area-inset-bottom))}
+ #to-top svg{width:min(4vw,23px);height:30px}
+}
+@media print{#to-top{display:none}}

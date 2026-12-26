@@ -78,7 +78,8 @@ const SMALL = "{{ asset('small.webp') }}"
 
   // Links and past jobs come from the page, so they cannot go out of date.
   const profiles = $('.links').outerHTML
-  const mail = $('.contact a').href
+  const mail = $('.contact a').cloneNode(true)
+  mail.querySelector('span').remove()
   const past = [...document.querySelectorAll('#work h3')].slice(1).map(h => {
     const copy = h.cloneNode(true)
     copy.querySelector('span')?.remove()
@@ -97,9 +98,9 @@ const SMALL = "{{ asset('small.webp') }}"
       <p class="past">Before: ${past.join(', ')}</p>${profiles}</div></div>${list(true)}</div>
     <div class="step" id="s3"><h1>Andrii Skliar</h1>
       <div class="date"><span>{{ current.role|inline }}, {{ current.company|inline }}</span><span>All the weights that fit in memory</span><span>1-bit edition</span></div>
-      <div class="front"><figure><img src="${PORTRAIT}" alt="One-bit portrait of Andrii Skliar"><figcaption>The author, at one bit per pixel</figcaption></figure>${list(false)}</div>
-      ${profiles}</div>
-    <div class="step" id="s4"><p><span>Andrii Skliar.</span> <span>Efficient AI.</span> <span><a href="${mail}">Email</a>.</span></p></div>
+      ${profiles}<div class="front"><figure><img src="${PORTRAIT}" alt="One-bit portrait of Andrii Skliar"><figcaption>The author, at one bit per pixel</figcaption></figure>${list(false)}</div>
+</div>
+    <div class="step" id="s4"><p><span>Andrii Skliar.</span> <span>Efficient AI.</span> ${mail.outerHTML}</p></div>
     <div class="step" id="s5"><button type="button" aria-label="Restore the full page"><span class="big">${black}</span><span id="last"></span><br><span class="restore">${expand}<u>Restore</u></span></button></div>`)
 
   // Count only what this step shows: its HTML and images, without fonts, styles, or scripts.
@@ -166,4 +167,25 @@ const SMALL = "{{ asset('small.webp') }}"
   $('#undo').onclick = restore
   $('#s5 button').onclick = restore
   addEventListener('keydown', e => { if (e.key === 'Escape') restore() })
+})()
+
+;(() => {
+  const button = document.querySelector('#to-top')
+  const observer = new IntersectionObserver(([entry]) => {
+    button.hidden = entry.boundingClientRect.bottom >= 0
+  })
+  function watchTop() {
+    button.hidden = true
+    observer.disconnect()
+    const step = document.documentElement.dataset.step
+    if (step === '1') observer.observe(document.querySelector('main .bio'))
+    if (step === '2' || step === '3') observer.observe(document.querySelector('#bar'))
+  }
+  watchTop()
+  new MutationObserver(watchTop).observe(document.documentElement, {attributeFilter:['data-step']})
+  button.onclick = () => {
+    const target = document.documentElement.dataset.step === '1' ? '.brand' : '#more'
+    document.querySelector(target).focus({preventScroll:true})
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+  }
 })()
