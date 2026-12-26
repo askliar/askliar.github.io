@@ -51,6 +51,13 @@ def build():
         posts=build_posts(ROOT, DIST, css))
     (DIST / 'index.html').write_text(html + '\n', encoding='utf-8')
 
+    # Add privacy-first analytics to every generated HTML page.
+    analytics = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b165e1032f4483fb21abf2cbaf1ee26"}'></script><!-- End Cloudflare Web Analytics -->"""
+    for page in DIST.rglob('*.html'):
+        content = page.read_text(encoding='utf-8')
+        if '</body>' in content and 'static.cloudflareinsights.com/beacon.min.js' not in content:
+            page.write_text(content.replace('</body>', analytics + '\n</body>', 1), encoding='utf-8')
+
 
 if __name__ == '__main__':
     build()
