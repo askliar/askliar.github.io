@@ -1,0 +1,9 @@
+<svg width="292" height="120" viewBox="0 0 292 120" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 27q32 -2 74 0l-1 45q-36 2 -73 0Z"/>
+<path d="M110 49q26 -1 53 0m-7 -5l7 5 -7 5"/>
+<path d="M174 35q23 -1 55 0v29l-55 1Z"/>
+<path d="M233 50c54 1 31 -53 -15 -30q-11 5 -12 8m-2 -8l2 8 8 1"/>
+</g>
+<g fill="currentColor" text-anchor="middle" font-size="16" font-style="italic" font-family="Georgia,serif"><text x="63" y="55">large</text><text x="201" y="55">small</text><text x="146" y="102">Only the small model repeats</text></g>
+</svg>

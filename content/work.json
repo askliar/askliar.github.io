@@ -1,0 +1,35 @@
+[
+  {
+    "company": "NVIDIA",
+    "url": "https://developer.nvidia.com/blog/author/askliar/",
+    "logo": "logos/nvidia.webp",
+    "role": "Research Scientist",
+    "short_description": "I work on speculative decoding and quantization for Nemotron.",
+    "dates": "Oct 2025 – present",
+    "description_html": "My research focuses on efficient inference for Nemotron, particularly speculative decoding and quantization. I contribute to <a href=\"https://github.com/vllm-project/vllm\">vLLM</a> and <a href=\"https://github.com/flashinfer-ai/flashinfer\">FlashInfer</a>."
+  },
+  {
+    "company": "Contextual AI",
+    "url": "",
+    "logo": "logos/contextual.webp",
+    "role": "Member of Technical Staff",
+    "dates": "Jan – Oct 2025",
+    "description_html": "I built synthetic data pipelines and benchmarks to help language models follow instructions and stay faithful to their sources."
+  },
+  {
+    "company": "Qualcomm AI Research",
+    "url": "",
+    "logo": "logos/qualcomm.webp",
+    "role": "Senior Research Engineer",
+    "dates": "Oct 2019 – Jan 2025",
+    "description_html": "I worked on fitting neural networks within the memory and power limits of phones, from architecture search and quantization to mixture-of-experts language models."
+  },
+  {
+    "company": "QUVA Lab",
+    "url": "",
+    "logo": "logos/quva.webp",
+    "role": "Research Intern",
+    "dates": "May – Oct 2019",
+    "description_html": "For my master’s thesis, I extended convolutional networks to <a href=\"https://arxiv.org/abs/2308.15639\">hyperbolic space</a>, a natural fit for tree-like data."
+  }
+]

@@ -1,0 +1,10 @@
+<svg width="292" height="120" viewBox="0 0 292 120" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M112 24q73 -1 146 0M112 62q73 1 146 0"/>
+<path d="M103 17l14 -1v15h-14zM105 24l5 -5m-4 10l9 -10m-3 10l3 -3M153 17l14 -1v15h-14zM155 24l5 -5m-4 10l9 -10m-3 10l3 -3M203 17l14 -1v15h-14zM205 24l5 -5m-4 10l9 -10m-3 10l3 -3M253 17l14 -1v15h-14zM255 24l5 -5m-4 10l9 -10m-3 10l3 -3"/>
+<path d="M103 55l14 -1v15h-14zM105 62l5 -5m-4 10l9 -10m-3 10l3 -3"/>
+<path d="M158 62a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M208 62a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M258 62a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>
+<path d="M265 64C289 90 136 100 113 76l1 9m-1 -9l10 1"/>
+</g>
+<g fill="currentColor" text-anchor="middle"><text x="49" y="30">Standard</text><text x="49" y="68">ReplaySSM</text><text x="146" y="113" font-style="italic">Save inputs. Replay when needed</text></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg width="292" height="120" viewBox="0 0 292 120" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 32q25 -1 52 0l1 28H12z"/>
+<path d="M131 6q34 -1 68 0v30l-68 1zM131 55q34 1 68 0v30l-68 1z"/>
+<path d="M65 46h14l5 -3m6 -4l6 -4m6 -4l6 -4m6 -4l8 -3m-8 -2l8 2 -5 7"/>
+<path d="M88 27l12 14m-13 0l14 -15"/>
+<path d="M78 46q16 23 44 24m-7 -6l7 6 -8 5"/>
+<path d="M270 69l6 7 12 -19"/>
+</g>
+<g fill="currentColor" text-anchor="middle"><text x="38" y="51">token</text><text x="165" y="27">Expert A</text><text x="165" y="76">Expert B</text><text x="237" y="27">in flash</text><text x="235" y="76">in RAM</text><text x="146" y="113" font-style="italic">Close scores? Skip the storage read</text></g>
+</svg>

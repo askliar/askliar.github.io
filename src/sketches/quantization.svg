@@ -1,0 +1,9 @@
+<svg width="292" height="120" viewBox="0 0 292 120" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M123 20q14 -1 24 0m-7 -5l7 5 -7 5"/>
+<path d="M123 46q14 1 24 0m-7 -5l7 5 -7 5"/>
+<path d="M123 72h24m-7 -5l7 5 -7 5"/>
+<path d="M219 6q31 -2 63 0l-1 79q-31 2 -62 0z"/>
+</g>
+<g fill="currentColor" text-anchor="middle"><text x="32" y="26">0 0 0 0</text><text x="90" y="26">0 0 1 1</text><text x="184" y="26">0 0 1 1</text><text x="251" y="26">0 0 0 0</text><text x="32" y="52">1 1 1 1</text><text x="90" y="52">1 0 1 1</text><text x="184" y="52">1 0 1 1</text><text x="251" y="52">0 0 0 0</text><text x="32" y="78">0 0 0 0</text><text x="90" y="78">0 0 1 0</text><text x="184" y="78">0 0 1 0</text><text x="251" y="78">0 0 0 0</text><text x="146" y="113" font-style="italic">Fewer bit flips, less power</text></g>
+</svg>

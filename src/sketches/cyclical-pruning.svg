@@ -1,0 +1,13 @@
+<svg width="292" height="120" viewBox="0 0 292 120" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M45 27L24 69M45 27v42"/>
+<path d="M79 48q15 -1 31 0m-7 -5l7 5 -7 5"/>
+<path d="M146 27l-21 42m21 -42v42m0 -42l21 42"/>
+<path d="M182 48q15 -1 31 0m-7 -5l7 5 -7 5"/>
+<path d="M247 27l-21 42m21 -42l21 42"/>
+<path d="M41 23a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M41 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M63 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
+<path d="M142 23a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M120 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M142 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M164 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
+<path d="M243 23a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M221 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M243 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M265 73a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
+</g>
+<g fill="currentColor" text-anchor="middle" font-size="16" font-style="italic" font-family="Georgia,serif"><text x="146" y="106">New connections, same size</text></g>
+</svg>

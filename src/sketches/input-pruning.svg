@@ -1,0 +1,10 @@
+<svg width="292" height="120" viewBox="0 0 292 120" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 30q41 -1 84 0l-1 50H25zM46 30v50M67 30v50M88 30v50"/>
+<path d="M29 42l13 -9m-13 17l13 -10m-13 18l13 -10m-13 18l13 -10m-13 18l13 -10m-8 12l8 -5M71 48l13 -12m-13 35l13 -12"/>
+<path d="M183 30q42 1 84 0v50l-84 1zM204 30v50M225 30v50M246 30v50"/>
+<path d="M187 42l13 -9m-13 17l13 -10m-13 18l13 -10m-13 18l13 -10m-13 18l13 -10m-8 12l8 -5M208 48l13 -12m-13 35l13 -12"/>
+<path d="M35 25C42 1 177 0 193 24l-9 -3m9 3l1 -9M237 15q-9 0 -19 10l1 -6m-1 6l7 -1"/>
+</g>
+<g fill="currentColor" text-anchor="middle"><text x="146" y="43">reuse</text><text x="254" y="20">new</text><text x="146" y="113" font-style="italic">Read fewer new weights</text></g>
+</svg>

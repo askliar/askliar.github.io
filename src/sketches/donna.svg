@@ -1,0 +1,14 @@
+<svg width="292" height="151" viewBox="0 0 292 151" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 44q23 -1 47 0v27l-47 1zM13 63l10 -12 11 12 13 -6"/>
+<path d="M59 58q9 0 16 -29h4M59 58h20M59 58q9 0 16 29h4"/>
+<path d="M83 18q20 -1 40 0v22H83zM83 47q20 -1 40 0v22H83zM83 76q20 -1 40 0v22H83z"/>
+<path d="M88 33l9 -5 10 6 11 -11M88 63l9 -11 10 11 11 -6M88 82l9 10 10 -11 11 9"/>
+<path d="M130 58h23m-6 -5l6 5 -6 5"/>
+<path d="M162 32l4 -7 5 7M166 25l1 75q59 1 119 0m-7 -5l7 5 -7 5"/>
+<path d="M180 29h18v5h-18zM177 34h24v10h-24zM180 44h18v5h-18zM181 39m0 2l5 -5 5 5 6 -3"/>
+<path d="M217 43h18v5h-18zM214 48h24v10h-24zM217 58h18v5h-18zM218 53m0 1l5 -1 5 2 6 -5"/>
+<path d="M256 67h18v5h-18zM253 72h24v10h-24zM256 82h18v5h-18zM257 77m0 -2l5 5 5 -6 6 4"/>
+</g>
+<g fill="currentColor" text-anchor="middle"><text x="33" y="92">reference</text><text x="196" y="17">accuracy</text><text x="258" y="119">speed</text><text x="146" y="144" font-style="italic">Test blocks. Compare whole networks</text></g>
+</svg>

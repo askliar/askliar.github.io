@@ -1,0 +1,10 @@
+<svg width="292" height="143" viewBox="0 0 292 143" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M57 38C-5 36 -10 79 56 80C123 81 122 36 57 38Z"/>
+<path d="M117 59q24 -1 47 0m-8 -6l8 6 -8 6"/>
+<path d="M176 7q53 -1 108 0l-1 104q-53 1 -107 0Z"/>
+<path d="M203 7l-1 104M230 7v104M257 7l1 104"/>
+<path d="M176 33q54 1 108 0M176 59h108M176 85q54 -1 108 0"/>
+</g>
+<g fill="currentColor" text-anchor="middle"><text x="56" y="65">16-bit seed</text><text x="140" y="48">GPU</text><text x="189.5" y="26">1</text><text x="216.5" y="26">−2</text><text x="243.5" y="26">0</text><text x="270.5" y="26">3</text><text x="189.5" y="52">−1</text><text x="216.5" y="52">0</text><text x="243.5" y="52">2</text><text x="270.5" y="52">1</text><text x="189.5" y="78">2</text><text x="216.5" y="78">1</text><text x="243.5" y="78">−3</text><text x="270.5" y="78">0</text><text x="189.5" y="104">0</text><text x="216.5" y="104">−1</text><text x="243.5" y="104">1</text><text x="270.5" y="104">2</text><text x="146" y="136" font-style="italic">16 weights, one per cell</text></g>
+</svg>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-step="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrii Skliar</title>
+<meta name="description" content="Andrii Skliar, Research Scientist at NVIDIA. I contribute to vLLM to improve inference for Nemotron and other language models.">
+<meta property="og:title" content="Andrii Skliar">
+<meta property="og:description" content="Research Scientist at NVIDIA. Efficient inference for Nemotron and other language models through vLLM, speculative decoding, and quantization.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,{{ favicon }}">
+<style>
+{{ css|safe }}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="brand" aria-label="Andrii Skliar" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" aria-hidden="true" style="display:block;width:1.55em;height:auto" fill="none" stroke="#223cad" stroke-linecap="round" stroke-linejoin="round">
+  <title>AS</title>
+  <path stroke-width="14" d="M42 244 Q114 158 188 60 L169 269 M22 242 L67 249 M130 44 Q186 53 236 68 M119 153 L204 148 M151 268 L186 271"/>
+  <path stroke-width="15" d="M421 67 L413 23 M415 38 C378 39 303 49 305 102 C307 171 442 97 441 180 C440 227 382 254 321 259 M307 222 L325 274"/>
+</svg>
+</a>
+<nav><a href="#work">Work</a><a href="#publications"><span>Selected </span>research</a><a href="#code">Open source</a><a href="#writing">Writing</a></nav><button type="button" class="press" data-compress>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><g transform="rotate(0 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(90 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(180 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(270 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g></svg>Make more efficient</button>
+</header>
+<main>
+<div class="bio">
+<div>
+<h1>Hi, I’m <i>Andrii Skliar.</i></h1>
+<p><span class="verified">I’m a Research Scientist at NVIDIA. I’m interested in making language models more efficient, from how we train them to how we run them.</span></p>
+<nav class="links" aria-label="Profiles">
+<a href="https://github.com/askliar">GitHub</a>
+<a href="https://scholar.google.com/citations?user=0wa2tjYAAAAJ">Google Scholar</a>
+<a href="https://www.linkedin.com/in/andriiskliar/">LinkedIn</a>
+</nav>
+<div class="contact"><a href="mailto:andrew.skliar@gmail.com">andrew.skliar@gmail.com</a>
+<a href="Andrii-Skliar-CV.pdf" download="Andrii-Skliar-CV.pdf">CV (PDF)</a></div>
+</div>
+<figure><img src="{{ asset('portrait.webp') }}" alt="Portrait of Andrii Skliar" width="540" height="540"></figure>
+</div>
+<section id="work">
+<h2>Work</h2>
+{% for job in work %}<article><div class="role"><h3>{% if job.url %}<a href="{{ job.url }}">{% endif %}<img width="20" height="20" alt="" src="{{ asset(job.logo) }}">{{ job.company }}{% if job.url %}</a>{% endif %}<span>{{ job.role }}</span></h3><time>{{ job.dates }}</time></div><p>{{ job.description_html|safe }}</p></article>{% if not loop.last %}
+{% endif %}{% endfor %}
+</section>
+<section id="publications">
+<div class="heading"><h2>Selected research</h2><a href="https://scholar.google.com/citations?user=0wa2tjYAAAAJ">All papers on Google Scholar</a></div>
+{% for paper in papers %}<article class="paper"><div class="meta"><time>{{ paper.year }}</time><span class="venue">{{ paper.venue }}</span>{% if paper.credit %}<span>· {{ paper.credit }}</span>{% endif %}</div><div><h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
+<p>{{ paper.summary }}</p></div>
+<div class="sketch" role="img" aria-label="{{ paper.alt }}">
+{{ paper.svg|safe }}
+</div>
+</article>{% if not loop.last %}
+{% endif %}{% endfor %}
+</section>
+<section id="code">
+<div class="heading"><h2>Selected Open Source Contributions</h2><a href="https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Amerged+author%3Aaskliar">My vLLM contributions</a></div>
+<div class="notes">
+<div class="note"><b><a href="https://arxiv.org/abs/2612.11878">PRQ</a></b><p>I added PRQ support to <a href="https://github.com/vllm-project/vllm/pull/72782">vLLM</a> and wrote <a href="https://github.com/flashinfer-ai/flashinfer/pull/10554">FlashInfer kernels</a> to reconstruct weights on the GPU.</p></div>
+<div class="note"><b><a href="https://arxiv.org/abs/2610.13778">ReplaySSM</a></b><p>I brought FlashInfer’s <a href="https://github.com/vllm-project/vllm/pull/52506">ReplaySSM implementation to vLLM</a> and added <a href="https://github.com/vllm-project/vllm/pull/52962">8-bit storage</a> for the Mamba-2 state.</p></div>
+<div class="note"><b>Speculative decoding</b><p>I adapted the <a href="https://github.com/vllm-project/vllm/pull/57934">LiLiCorr draft model</a> for vLLM and added <a href="https://github.com/flashinfer-ai/flashinfer/pull/10611">draft-tree verification</a> to FlashInfer’s ReplaySSM kernels.</p></div>
+</div>
+</section>
+<section id="writing">
+<h2>Writing</h2>
+<!-- Add new posts, talks, or artifacts above the latest entry. -->
+{{ posts|safe }}<article><div class="role"><time datetime="2026-10-12">12 October 2026</time><span>Blog post</span></div>
+<div><h3><a href="https://developer.nvidia.com/blog/replayssm-rethinking-state-storage-for-faster-hybrid-model-decoding/">ReplaySSM: Rethinking State Storage for Faster Hybrid-Model Decoding</a></h3>
+<p>NVIDIA Technical Blog · Coauthor</p></div></article>
+</section>
+</main>
+<footer>
+<span>Andrii Skliar</span>
+
+<button type="button" class="press" data-compress>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><g transform="rotate(0 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(90 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(180 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g><g transform="rotate(270 12 12)"><path d="M2 2l7 7M9 3v6H3"/></g></svg>Make more efficient</button>
+<a href="#top">Back to top ↑</a>
+</footer>
+<script>
+{{ scripts|safe }}
+</script>
+</body>
+</html>
