@@ -77,6 +77,7 @@ const SMALL = "{{ asset('small.webp') }}"
   let step = 1, place = 0, trigger, motion
 
   // Links and past jobs come from the page, so they cannot go out of date.
+  const profiles = $('.links').outerHTML
   const mail = $('.contact a').href
   const past = [...document.querySelectorAll('#work h3')].slice(1).map(h => {
     const copy = h.cloneNode(true)
@@ -93,11 +94,11 @@ const SMALL = "{{ asset('small.webp') }}"
       <button type="button" class="press restore" id="undo">${expand}Restore</button><button type="button" class="press" id="more">${$('[data-compress] svg').outerHTML}Even more efficient</button></div></header>
     <div class="step" id="s2"><div class="bio"><figure><img src="${SMALL}" alt="Portrait of Andrii Skliar"></figure>
       <div>${$('main h1').outerHTML}<p>I’m a {{ current.role|inline }} at {{ current.company|inline }}. {{ current.short_description|inline }}</p>
-      <p class="past">Before: ${past.join(', ')}</p>${$('.contact').outerHTML}</div></div>${list(true)}</div>
+      <p class="past">Before: ${past.join(', ')}</p>${profiles}</div></div>${list(true)}</div>
     <div class="step" id="s3"><h1>Andrii Skliar</h1>
       <div class="date"><span>{{ current.role|inline }}, {{ current.company|inline }}</span><span>All the weights that fit in memory</span><span>1-bit edition</span></div>
       <div class="front"><figure><img src="${PORTRAIT}" alt="One-bit portrait of Andrii Skliar"><figcaption>The author, at one bit per pixel</figcaption></figure>${list(false)}</div>
-      <div class="foot"><a href="${mail}">Email</a><a href="https://github.com/askliar">GitHub</a><a href="https://scholar.google.com/citations?user=0wa2tjYAAAAJ">Google Scholar</a></div></div>
+      ${profiles}</div>
     <div class="step" id="s4"><p><span>Andrii Skliar.</span> <span>Efficient AI.</span> <span><a href="${mail}">Email</a>.</span></p></div>
     <div class="step" id="s5"><button type="button" aria-label="Restore the full page"><span class="big">${black}</span><span id="last"></span><br><span class="restore">${expand}<u>Restore</u></span></button></div>`)
 
