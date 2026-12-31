@@ -4,10 +4,10 @@ async function draftBio() {
   const bio = document.querySelector('.verified')
   const words = bio.textContent.split(' ')
   const drafts = [
-    ['easier to train,', 'collect data', 'GPU whisperer', 'wait for them.'],
-    ['better at math,', 'choose datasets', 'token accountant', 'apologize for them.'],
-    ['more expressive and creative,', 'label examples', 'large language human', 'say please to them.'],
-    ['fluent in more languages,', 'prepare data', 'professional overfitter', 'argue with them.']
+    ['easier to train,', 'long lunches', 'GPU whisperer', 'coffee brewing.'],
+    ['better at math,', 'tiny datasets', 'token accountant', 'speed reading.'],
+    ['more expressive and creative,', 'crossword puzzles', 'large language human', 'word games.'],
+    ['fluent in more languages,', 'perfect punctuation', 'professional overfitter', 'serial commas.']
   ]
   let choice = Math.floor(Math.random() * drafts.length)
   try {
@@ -51,9 +51,9 @@ async function draftBio() {
     fix.className = ''
   }
   await propose('I’m a ' + job, words.indexOf('at'))
-  await propose('at NVIDIA. I’m interested in making language models ' + goal, words.indexOf('from'))
-  await propose('from how we ' + method, words.indexOf('to'))
-  await propose('to how we ' + ending, words.length)
+  await propose('at NVIDIA. I work on making language models ' + goal, words.indexOf('with'))
+  await propose('with a particular interest in ' + method, words.lastIndexOf('and'))
+  await propose('and ' + ending, words.length)
   line.remove()
 }
 
