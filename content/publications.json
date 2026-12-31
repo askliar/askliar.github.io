@@ -8,6 +8,7 @@
     "summary": "The GPU uses one 16-bit seed and a shared scale to reconstruct 16 approximate weights. On DGX Spark, PRQ1 ran Qwen 3.8 27B at up to 38% higher throughput than NVFP4.",
     "sketch": "prq.svg",
     "alt": "PRQ diagram",
+    "featured": true,
     "short_title": "PRQ",
     "caption": "One seed reconstructs sixteen weights.",
     "icon_path": "M5 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M21 24h16l-5 -4m5 4l-5 4M43 10h28v28H43zM50 10v28m7 0V10m7 0v28M43 17h28m0 7H43m0 7h28"
@@ -21,6 +22,7 @@
     "summary": "We cache recent inputs to skip full state writes. Across four hybrid models, we saw a 1.20–1.47× decoding speedup over tuned vLLM at batch size 256.",
     "sketch": "replayssm.svg",
     "alt": "ReplaySSM diagram",
+    "featured": true,
     "short_title": "ReplaySSM",
     "caption": "Cache recent inputs to skip costly state writes.",
     "icon_path": "M6 13h14v14H6zM20 20h47M33 17v6m14 -6v6m14 -6v6M67 21C76 43 20 44 14 31l6 2m-6 -2l-1 6"
@@ -34,6 +36,7 @@
     "summary": "We give experts already in memory a small score bonus. When scores are close, this can save a slow read from storage. On Snapdragon phones, Qwen generated up to twice as many tokens per second as with LRU caching.",
     "sketch": "cached-experts.svg",
     "alt": "cache-aware routing diagram",
+    "featured": true,
     "short_title": "Cached experts",
     "caption": "Prefer experts in memory when scores are close.",
     "icon_path": "M5 24h13Q28 24 33 10h12M18 24Q29 24 32 36h14m-5 -4l5 4 -5 4M52 6l10 10m-10 0l10 -10M51 35l6 6 12 -15"
@@ -112,6 +115,7 @@
     "summary": "DONNA measures how closely each candidate block mimics part of a reference network. It uses those errors to predict each network’s accuracy, so we can compare designs at different speeds on a target device.",
     "sketch": "donna.svg",
     "alt": "DONNA diagram",
+    "featured": true,
     "short_title": "DONNA",
     "caption": "Test blocks to predict whole-network accuracy.",
     "icon_path": "M6 13h15v22H6zM25 24h9l-4 -4m4 4l-4 4M41 8v32h30M46 16l7 2 7 6 7 9M44 13h5v6h-5zM57 21h6v6h-6zM64 30h6v6h-6z"

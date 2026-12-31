@@ -58,7 +58,7 @@
 </section>
 <section id="publications">
 <div class="heading"><h2>Selected research</h2><a href="https://scholar.google.com/citations?user=0wa2tjYAAAAJ">Google Scholar</a></div>
-{% for paper in papers %}<article class="paper"><div class="meta"><time>{{ paper.year }}</time><span class="venue">{{ paper.venue }}</span>{% if paper.credit %}<span>· {{ paper.credit }}</span>{% endif %}</div><div><h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
+{% for paper in papers %}<article class="paper{% if paper.get('featured') %} featured{% endif %}"><div class="meta"><time>{{ paper.year }}</time><span class="venue">{{ paper.venue }}</span>{% if paper.credit %}<span>· {{ paper.credit }}</span>{% endif %}</div><div><h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
 <p>{{ paper.summary }}</p></div>
 <div class="sketch" role="img" aria-label="{{ paper.alt }}">
 {{ paper.svg|safe }}
