@@ -57,7 +57,7 @@
 {% endif %}{% endfor %}
 </section>
 <section id="publications">
-<div class="heading"><h2>Selected research</h2><a href="https://scholar.google.com/citations?user=0wa2tjYAAAAJ">All papers on Google Scholar</a></div>
+<div class="heading"><h2>Selected research</h2><a href="https://scholar.google.com/citations?user=0wa2tjYAAAAJ">Google Scholar</a></div>
 {% for paper in papers %}<article class="paper"><div class="meta"><time>{{ paper.year }}</time><span class="venue">{{ paper.venue }}</span>{% if paper.credit %}<span>· {{ paper.credit }}</span>{% endif %}</div><div><h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
 <p>{{ paper.summary }}</p></div>
 <div class="sketch" role="img" aria-label="{{ paper.alt }}">
@@ -67,7 +67,7 @@
 {% endif %}{% endfor %}
 </section>
 <section id="code">
-<div class="heading"><h2>Selected Open Source Contributions</h2><a href="https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Amerged+author%3Aaskliar">My vLLM contributions</a></div>
+<div class="heading"><h2>Open source contributions</h2><a href="https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Amerged+author%3Aaskliar">vLLM contributions</a></div>
 <div class="notes">
 <div class="note"><b><a href="https://arxiv.org/abs/2612.11878">PRQ</a></b><p>I added PRQ support to <a href="https://github.com/vllm-project/vllm/pull/72782">vLLM</a> and wrote <a href="https://github.com/flashinfer-ai/flashinfer/pull/10554">FlashInfer kernels</a> to reconstruct weights on the GPU.</p></div>
 <div class="note"><b><a href="https://arxiv.org/abs/2610.13778">ReplaySSM</a></b><p>I brought FlashInfer’s <a href="https://github.com/vllm-project/vllm/pull/52506">ReplaySSM implementation to vLLM</a> and added <a href="https://github.com/vllm-project/vllm/pull/52962">8-bit storage</a> for the Mamba-2 state.</p></div>
