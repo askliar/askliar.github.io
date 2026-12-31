@@ -53,10 +53,14 @@ def build():
 
     # Add privacy-first analytics to every generated HTML page.
     analytics = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b165e1032f4483fb21abf2cbaf1ee26"}'></script><!-- End Cloudflare Web Analytics -->"""
+    umami = """<script defer src="https://cloud.umami.is/script.js" data-website-id="0ca6c852-a6ae-4a59-8143-07ebec2456e8" data-domains="askliar.dev,www.askliar.dev"></script>"""
     for page in DIST.rglob('*.html'):
         content = page.read_text(encoding='utf-8')
         if '</body>' in content and 'static.cloudflareinsights.com/beacon.min.js' not in content:
-            page.write_text(content.replace('</body>', analytics + '\n</body>', 1), encoding='utf-8')
+            content = content.replace('</body>', analytics + '\n</body>', 1)
+        if '</head>' in content and 'cloud.umami.is/script.js' not in content:
+            content = content.replace('</head>', umami + '\n</head>', 1)
+        page.write_text(content, encoding='utf-8')
 
     # Search discovery metadata, generated alongside the published content.
     base = 'https://askliar.dev/'
